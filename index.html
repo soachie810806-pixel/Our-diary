@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>OurDiary｜我們的小日子 IG</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --ink-main: #262220;
+      --ink-muted: #8A7F78;
+      --border-soft: #EAE2D6;
+      --accent-rose: #D96B52;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-main);
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-serif-diary { font-family: 'Noto Serif TC', serif; }
+    .font-script { font-family: 'Caveat', 'Noto Serif TC', cursive, serif; }
+
+    .story-ring {
+      background: linear-gradient(135deg, #E07A5F 0%, #F2CC8F 50%, #C86D51 100%);
+      padding: 2.5px;
+    }
+    .story-ring-seen {
+      background: #DCD3C6;
+      padding: 2px;
+    }
+
+    .diary-note-box {
+      background-color: #FCF9F4;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 25px,
+        #F0E8DC 26px
+      );
+      line-height: 26px;
+    }
+
+    @keyframes heartPop {
+      0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+      35% { transform: translate(-50%, -50%) scale(1.25); opacity: 1; }
+      70% { transform: translate(-50%, -50%) scale(0.95); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0; }
+    }
+    .heart-burst { animation: heartPop 0.8s ease-out forwards; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .pb-safe { padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center">
+
+  <!-- IG Top Bar -->
+  <header class="sticky top-0 z-30 w-full bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#EAE2D6]">
+    <div class="max-w-lg mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="font-script text-2xl font-bold text-[#262220] tracking-tight leading-none">OurDiary</span>
+        <span id="headerTitleBadge" class="text-[11px] bg-[#FAF7F2] border border-[#EAE2D6] text-[#8A7F78] px-2 py-0.5 rounded-full truncate">我們的小日子</span>
+      </div>
+
+      <!-- Right Controls: Role Switcher + On-This-Day Bell -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center bg-[#F4EFE6] p-0.5 rounded-full border border-[#EAE2D6]" role="group" aria-label="切換目前身分">
+          <button id="switchHusbandBtn" type="button" class="flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium transition-all">
+            <img id="switchHusbandAvatar" src="data:image/jpeg;base64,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" alt="老公" class="w-4 h-4 rounded-full object-cover" />
+            <span id="switchHusbandName">老公</span>
+          </button>
+          <button id="switchWifeBtn" type="button" class="flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium transition-all">
+            <img id="switchWifeAvatar" src="data:image/jpeg;base64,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" alt="老婆" class="w-4 h-4 rounded-full object-cover" />
+            <span id="switchWifeName">老婆</span>
+          </button>
+        </div>
+        <button id="headerOnThisDayBtn" type="button" class="relative p-1.5 rounded-full hover:bg-[#FAF7F2] text-[#262220]" title="那年今日回顧" aria-label="那年今日回顧">
+          <i data-lucide="bell" class="w-5 h-5 text-[#262220]"></i>
+          <span id="onThisDayDot" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-[#D96B52]"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="w-full max-w-lg mx-auto flex-1 pb-safe">
+
+    <!-- VIEW 1: IG HOME FEED -->
+    <section id="viewFeed" class="divide-y divide-[#EAE2D6]">
+      <!-- Stories Tray -->
+      <div class="bg-[#FFFFFF] px-3 py-3 overflow-x-auto no-scrollbar">
+        <div id="storiesTray" class="flex items-start gap-3.5 min-w-max"></div>
+      </div>
+
+      <!-- Quick Filter Bar -->
+      <div class="bg-[#FAF7F2] px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar" id="filterPills">
+        <button type="button" data-filter="all" class="filter-pill px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap">全部貼文</button>
+        <button type="button" data-filter="starred" class="filter-pill px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap">🔖 珍藏回憶</button>
+        <button type="button" data-filter="husband" class="filter-pill px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap" id="filterHusbandLabel">老公發的</button>
+        <button type="button" data-filter="wife" class="filter-pill px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap" id="filterWifeLabel">老婆發的</button>
+      </div>
+
+      <!-- Feed Posts -->
+      <div id="feedContainer" class="divide-y divide-[#EAE2D6]"></div>
+    </section>
+
+    <!-- VIEW 2: EXPLORE / SEARCH GRID -->
+    <section id="viewExplore" class="hidden p-3 space-y-3">
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-[#8A7F78] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input id="searchInput" type="search" placeholder="搜尋日記內容、地點、心情或 #標籤..." class="w-full bg-[#FFFFFF] border border-[#EAE2D6] rounded-xl pl-10 pr-4 py-2.5 text-sm text-[#262220] placeholder-[#A89D96] focus:outline-none focus:border-[#D96B52]" />
+      </div>
+      <div id="exploreTagsRow" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+      <div id="exploreGridContainer" class="grid grid-cols-3 gap-1"></div>
+    </section>
+
+    <!-- VIEW 3: MEMORIES & CALENDAR (隔年自動回顧 + 月曆) -->
+    <section id="viewMemories" class="hidden p-4 space-y-5">
+      <!-- On This Day (隔一年自動回顧) -->
+      <div class="bg-[#FFFFFF] border border-[#EAE2D6] rounded-2xl p-4 shadow-xs space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-[#FCEEE9] text-[#D96B52] flex items-center justify-center shrink-0">
+              <i data-lucide="history" class="w-4 h-4"></i>
+            </span>
+            <div>
+              <h2 class="font-serif-diary font-bold text-sm text-[#262220]">那年今日・隔年自動回顧</h2>
+              <p id="onThisDaySubtitle" class="text-[11px] text-[#8A7F78]">滿一年（或多年）的今天會自動跳出回憶</p>
+            </div>
+          </div>
+          <button id="openOnThisDayPopupBtn" type="button" class="hidden px-3 py-1.5 rounded-full bg-[#D96B52] text-white text-xs font-medium shrink-0">
+            開啟回顧
+          </button>
+        </div>
+        <div id="onThisDaySectionBody"></div>
+      </div>
+
+      <!-- Interactive Diary Calendar -->
+      <div class="bg-[#FFFFFF] border border-[#EAE2D6] rounded-2xl p-4 shadow-xs">
+        <div class="flex items-center justify-between mb-3">
+          <button id="prevMonthBtn" type="button" class="p-1.5 rounded-full hover:bg-[#FAF7F2] text-[#262220]" aria-label="上個月">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <h3 id="calendarMonthLabel" class="font-serif-diary font-bold text-sm text-[#262220]">2026年 12月</h3>
+          <button id="nextMonthBtn" type="button" class="p-1.5 rounded-full hover:bg-[#FAF7F2] text-[#262220]" aria-label="下個月">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-medium text-[#8A7F78] mb-1.5">
+          <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+        </div>
+        <div id="calendarGrid" class="grid grid-cols-7 gap-1"></div>
+      </div>
+
+      <!-- Selected Day / Month Posts -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 id="selectedDateHeading" class="font-serif-diary font-bold text-sm text-[#262220]">本月回顧</h3>
+          <button id="writeOnSelectedDateBtn" type="button" class="text-xs text-[#D96B52] font-medium hover:underline flex items-center gap-1">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>補發這天的貼文</span>
+          </button>
+        </div>
+        <div id="calendarPostsContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: IG PROFILE -->
+    <section id="viewProfile" class="hidden bg-[#FFFFFF] min-h-full">
+      <div class="p-4 space-y-4 border-b border-[#EAE2D6]">
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex -space-x-3 shrink-0">
+            <div class="story-ring rounded-full">
+              <img id="profileHusbandAvatar" src="data:image/jpeg;base64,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" alt="老公" class="w-16 h-16 rounded-full object-cover ring-2 ring-white" />
+            </div>
+            <div class="story-ring rounded-full">
+              <img id="profileWifeAvatar" src="data:image/jpeg;base64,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" alt="老婆" class="w-16 h-16 rounded-full object-cover ring-2 ring-white" />
+            </div>
+          </div>
+
+          <div class="flex-1 grid grid-cols-3 text-center">
+            <div>
+              <p id="statTotalPosts" class="font-bold text-base text-[#262220]">0</p>
+              <p class="text-xs text-[#8A7F78]">貼文</p>
+            </div>
+            <div>
+              <p id="statDaysTogether" class="font-bold text-base text-[#D96B52]">0</p>
+              <p class="text-xs text-[#8A7F78]">在一起天數</p>
+            </div>
+            <div>
+              <p id="statTotalLikes" class="font-bold text-base text-[#262220]">0</p>
+              <p class="text-xs text-[#8A7F78]">愛心</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <h2 id="profileCoupleTitle" class="font-serif-diary font-bold text-sm text-[#262220]">老公 & 老婆</h2>
+          <p id="profileBioText" class="text-xs text-[#262220] leading-relaxed">記錄我們平凡又閃亮的小日子 ☀️</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="openEditProfileBtn" type="button" class="py-1.5 rounded-lg bg-[#F4EFE6] hover:bg-[#EAE2D6] text-xs font-semibold text-[#262220] transition-colors">
+            編輯主頁與紀念日
+          </button>
+          <button id="openBackupModalBtn" type="button" class="py-1.5 rounded-lg bg-[#F4EFE6] hover:bg-[#EAE2D6] text-xs font-semibold text-[#262220] transition-colors">
+            備份與匯入回憶
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 border-b border-[#EAE2D6]">
+        <button id="profileTabPosts" type="button" class="py-2.5 flex items-center justify-center gap-1.5 text-xs font-semibold border-b-2 transition-colors">
+          <i data-lucide="grid-3x3" class="w-4 h-4"></i>
+          <span>全部貼文</span>
+        </button>
+        <button id="profileTabSaved" type="button" class="py-2.5 flex items-center justify-center gap-1.5 text-xs font-semibold border-b-2 transition-colors">
+          <i data-lucide="bookmark" class="w-4 h-4"></i>
+          <span>珍藏回憶</span>
+        </button>
+      </div>
+
+      <div id="profileGridContainer" class="grid grid-cols-3 gap-0.5 pt-0.5 bg-[#FFFFFF]"></div>
+    </section>
+  </main>
+
+  <!-- IG Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 left-0 right-0 z-30 bg-[#FFFFFF]/95 backdrop-blur-md border-t border-[#EAE2D6]" aria-label="主導覽列">
+    <div class="max-w-lg mx-auto px-2 h-14 flex items-center justify-around">
+      <button type="button" data-nav="feed" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] px-3 py-1">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span>首頁</span>
+      </button>
+      <button type="button" data-nav="explore" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] px-3 py-1">
+        <i data-lucide="search" class="w-5 h-5"></i>
+        <span>探索</span>
+      </button>
+      <button id="navComposeBtn" type="button" class="flex flex-col items-center justify-center gap-0.5 text-[10px] px-3 py-1 text-[#262220]" aria-label="新增貼文">
+        <span class="w-7 h-7 rounded-lg border-2 border-[#262220] flex items-center justify-center">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+        </span>
+      </button>
+      <button type="button" data-nav="memories" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] px-3 py-1">
+        <i data-lucide="calendar-heart" class="w-5 h-5"></i>
+        <span>回顧</span>
+      </button>
+      <button type="button" data-nav="profile" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] px-3 py-1">
+        <i data-lucide="user-circle" class="w-5 h-5"></i>
+        <span>我們</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- AUTOMATIC 1-YEAR ANNIVERSARY POPUP MODAL (隔一年自動跳出的那年今日回顧) -->
+  <div id="onThisDayModal" class="fixed inset-0 z-50 hidden bg-[#262220]/70 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="onThisDayTitle">
+    <div class="bg-[#FFFFFF] w-full max-w-sm rounded-3xl border border-[#EAE2D6] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="bg-gradient-to-r from-[#D96B52] to-[#E9B872] px-5 py-3.5 text-white flex items-center justify-between">
+        <div>
+          <p class="text-[11px] font-medium opacity-90">🕰️ 那年今日・自動回顧</p>
+          <h2 id="onThisDayTitle" class="font-serif-diary font-bold text-base">1 年前的今天</h2>
+        </div>
+        <button id="closeOnThisDayBtn" type="button" class="p-1 rounded-full bg-white/20 hover:bg-white/30 text-white" aria-label="關閉回顧">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="onThisDayModalBody" class="p-4 overflow-y-auto space-y-3"></div>
+
+      <div class="px-4 py-3 border-t border-[#EAE2D6] bg-[#FAF7F2] flex items-center justify-between">
+        <span id="onThisDayCounter" class="text-xs text-[#8A7F78]">1 / 1</span>
+        <div class="flex items-center gap-2">
+          <button id="onThisDayPrevBtn" type="button" class="px-3 py-1.5 rounded-full border border-[#EAE2D6] bg-white text-xs font-medium text-[#262220]">上一篇</button>
+          <button id="onThisDayNextBtn" type="button" class="px-3 py-1.5 rounded-full bg-[#D96B52] text-white text-xs font-medium">下一篇</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IG STORY VIEWER MODAL -->
+  <div id="storyModal" class="fixed inset-0 z-50 hidden bg-[#1A1614] flex flex-col items-center justify-center" role="dialog" aria-modal="true">
+    <div class="w-full max-w-md h-full sm:h-[90vh] sm:rounded-2xl overflow-hidden relative bg-[#262220] flex flex-col">
+      <div id="storyProgressBars" class="flex gap-1 p-3 pt-4 z-20"></div>
+      <div class="px-4 flex items-center justify-between z-20">
+        <div class="flex items-center gap-2.5">
+          <img id="storyAuthorAvatar" src="" alt="" class="w-8 h-8 rounded-full object-cover ring-2 ring-white/50" />
+          <div>
+            <p id="storyAuthorName" class="text-xs font-bold text-white"></p>
+            <p id="storyDateText" class="text-[11px] text-white/75"></p>
+          </div>
+        </div>
+        <button id="closeStoryBtn" type="button" class="p-1.5 text-white/80 hover:text-white" aria-label="關閉限動">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <div class="flex-1 relative flex items-center justify-center overflow-hidden my-2">
+        <img id="storyPhoto" src="" alt="回憶照片" class="w-full h-full object-contain" />
+        <button id="storyPrevZone" type="button" class="absolute inset-y-0 left-0 w-1/3 z-10" aria-label="上一篇"></button>
+        <button id="storyNextZone" type="button" class="absolute inset-y-0 right-0 w-2/3 z-10" aria-label="下一篇"></button>
+      </div>
+      <div class="p-4 pb-6 bg-gradient-to-t from-black/85 via-black/50 to-transparent z-20 space-y-1.5">
+        <div class="flex items-center gap-2 text-xs text-white/85">
+          <span id="storyMoodBadge" class="bg-white/20 px-2 py-0.5 rounded-full"></span>
+          <span id="storyLocationText"></span>
+        </div>
+        <p id="storyCaptionText" class="text-sm text-white leading-relaxed font-serif-diary"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPOSE / EDIT POST MODAL -->
+  <div id="composerModal" class="fixed inset-0 z-50 hidden bg-[#262220]/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="composerModalTitle">
+    <div class="bg-[#FFFFFF] w-full max-w-lg rounded-t-3xl sm:rounded-2xl border border-[#EAE2D6] shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-[#EAE2D6] flex items-center justify-between">
+        <button id="closeComposerBtn" type="button" class="text-xs text-[#8A7F78] hover:text-[#262220]">取消</button>
+        <h2 id="composerModalTitle" class="font-serif-diary font-bold text-sm text-[#262220]">新貼文</h2>
+        <button type="submit" form="composerForm" class="text-xs font-bold text-[#D96B52] hover:text-[#B8543D]">發佈</button>
+      </div>
+
+      <form id="composerForm" class="p-5 space-y-4 overflow-y-auto">
+        <input type="hidden" id="editPostId" value="" />
+
+        <div>
+          <div id="photoPreviewWrap" class="hidden relative">
+            <img id="composerPhotoPreview" src="" alt="照片預覽" class="w-full max-h-64 object-cover rounded-xl border border-[#EAE2D6]" />
+            <button id="removePhotoBtn" type="button" class="absolute top-2 right-2 bg-[#262220]/75 text-white p-1.5 rounded-full" aria-label="移除照片">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <label id="photoPlaceholder" class="cursor-pointer border-2 border-dashed border-[#DCD3C6] rounded-xl bg-[#FAF7F2] py-6 flex flex-col items-center gap-1.5 hover:border-[#D96B52] transition-colors">
+            <i data-lucide="image-plus" class="w-7 h-7 text-[#D96B52]"></i>
+            <span class="text-xs font-medium text-[#262220]">選擇照片上傳</span>
+            <span class="text-[11px] text-[#8A7F78]">支援手機相簿，自動壓縮方便保存</span>
+            <input id="composerPhotoInput" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+
+        <div>
+          <textarea id="composerCaption" rows="4" required placeholder="寫下今天的生活片段或想對另一半說的話..." class="w-full bg-[#FAF7F2] border border-[#EAE2D6] rounded-xl px-3.5 py-2.5 text-sm leading-relaxed focus:outline-none focus:border-[#D96B52]"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="composerDate" class="block text-[11px] font-medium text-[#8A7F78] mb-1">日期（可選過去日期補發）</label>
+            <input id="composerDate" type="date" required class="w-full bg-[#FAF7F2] border border-[#EAE2D6] rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#D96B52]" />
+          </div>
+          <div>
+            <label for="composerWeather" class="block text-[11px] font-medium text-[#8A7F78] mb-1">天氣</label>
+            <select id="composerWeather" class="w-full bg-[#FAF7F2] border border-[#EAE2D6] rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#D96B52]">
+              <option value="☀️ 晴朗">☀️ 晴朗</option>
+              <option value="⛅ 微雲">⛅ 微雲</option>
+              <option value="🌧️ 下雨">🌧️ 下雨</option>
+              <option value="🌅 黃昏">🌅 黃昏</option>
+              <option value="🌙 晚安">🌙 晚安</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <span class="block text-[11px] font-medium text-[#8A7F78] mb-1.5">心情標籤</span>
+          <div id="moodSelector" class="flex flex-wrap gap-1.5">
+            <button type="button" data-mood="🥰 幸福" class="mood-btn px-2.5 py-1 rounded-full text-xs border">🥰 幸福</button>
+            <button type="button" data-mood="☕ 悠閒" class="mood-btn px-2.5 py-1 rounded-full text-xs border">☕ 悠閒</button>
+            <button type="button" data-mood="🍲 暖心" class="mood-btn px-2.5 py-1 rounded-full text-xs border">🍲 暖心</button>
+            <button type="button" data-mood="😂 好笑" class="mood-btn px-2.5 py-1 rounded-full text-xs border">😂 好笑</button>
+            <button type="button" data-mood="🫶 想你" class="mood-btn px-2.5 py-1 rounded-full text-xs border">🫶 想你</button>
+            <button type="button" data-mood="🌿 小確幸" class="mood-btn px-2.5 py-1 rounded-full text-xs border">🌿 小確幸</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="composerLocation" class="block text-[11px] font-medium text-[#8A7F78] mb-1">地點</label>
+            <input id="composerLocation" type="text" maxlength="25" placeholder="例：宜蘭・羅東林場" class="w-full bg-[#FAF7F2] border border-[#EAE2D6] rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#D96B52]" />
+          </div>
+          <div>
+            <label for="composerTags" class="block text-[11px] font-medium text-[#8A7F78] mb-1">標籤</label>
+            <input id="composerTags" type="text" placeholder="#夫妻日常 #約會" class="w-full bg-[#FAF7F2] border border-[#EAE2D6] rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#D96B52]" />
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- POST DETAIL MODAL -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden bg-[#262220]/60 backdrop-blur-xs flex items-center justify-center p-3" role="dialog" aria-modal="true">
+    <div class="bg-[#FFFFFF] w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl border border-[#EAE2D6] shadow-2xl relative">
+      <div class="sticky top-0 z-20 bg-[#FFFFFF]/95 backdrop-blur-xs px-4 py-2.5 border-b border-[#EAE2D6] flex items-center justify-between">
+        <span class="font-serif-diary font-bold text-xs text-[#8A7F78]">日記貼文</span>
+        <button id="closeDetailBtn" type="button" class="p-1 rounded-full hover:bg-[#FAF7F2] text-[#262220]" aria-label="關閉">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- EDIT PROFILE MODAL -->
+  <div id="editProfileModal" class="fixed inset-0 z-50 hidden bg-[#262220]/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-[#FFFFFF] w-full max-w-sm rounded-2xl border border-[#EAE2D6] shadow-xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif-diary font-bold text-sm text-[#262220]">編輯夫妻主頁</h3>
+        <button id="closeEditProfileBtn" type="button" class="p-1 text-[#8A7F78]" aria-label="關閉">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="profileSettingsForm" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="inputHusbandName" class="block text-[11px] text-[#8A7F78] mb-1">老公暱稱</label>
+            <input id="inputHusbandName" type="text" maxlength="12" class="w-full bg-[#FAF7F2] border border-[#EAE2D6] rounded-xl px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label for="inputWifeName" class="block text-[11px] text-[#8A7F78] mb-1">老婆暱稱</label>
+            <input id="inputWifeName" type="text" maxlength="12" class="w-full bg-[#FAF7F2] border border-[#EAE2D6] rounded-xl px-3 py-2 text-xs" />
+          </div>
+        </div>
+        <div>
+          <label for="inputAppTitle" class="block text-[11px] text-[#8A7F78] mb-1">小窩名稱</label>
+          <input id="inputAppTitle" type="text" maxlength="20" class="w-full bg-[#FAF7F2] border border-[#EAE2D6] rounded-xl px-3 py-2 text-xs" />
+        </div>
+        <div>
+          <label for="inputAnniversary" class="block text-[11px] text-[#8A7F78] mb-1">紀念日</label>
+          <input id="inputAnniversary" type="date" class="w-full bg-[#FAF7F2] border border-[#EAE2D6] rounded-xl px-3 py-2 text-xs" />
+        </div>
+        <div>
+          <label for="inputBio" class="block text-[11px] text-[#8A7F78] mb-1">個人簡介</label>
+          <input id="inputBio" type="text" maxlength="60" class="w-full bg-[#FAF7F2] border border-[#EAE2D6] rounded-xl px-3 py-2 text-xs" />
+        </div>
+        <button type="submit" class="w-full bg-[#262220] text-white text-xs font-semibold py-2.5 rounded-xl">儲存變更</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- BACKUP MODAL -->
+  <div id="backupModal" class="fixed inset-0 z-50 hidden bg-[#262220]/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-[#FFFFFF] w-full max-w-sm rounded-2xl border border-[#EAE2D6] shadow-xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif-diary font-bold text-sm text-[#262220]">備份與同步回憶</h3>
+        <button id="closeBackupBtn" type="button" class="p-1 text-[#8A7F78]" aria-label="關閉">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p class="text-xs text-[#8A7F78] leading-relaxed">所有貼文與照片儲存在目前裝置的瀏覽器中。你可以匯出 JSON 備份檔傳給另一半匯入，一起同步回憶。</p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="exportJsonBtn" type="button" class="flex items-center justify-center gap-1.5 bg-[#FAF7F2] hover:bg-[#F0E8DC] border border-[#EAE2D6] text-[#262220] text-xs font-medium py-2.5 rounded-xl">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>匯出備份</span>
+        </button>
+        <label class="flex items-center justify-center gap-1.5 bg-[#FAF7F2] hover:bg-[#F0E8DC] border border-[#EAE2D6] text-[#262220] text-xs font-medium py-2.5 rounded-xl cursor-pointer">
+          <i data-lucide="upload" class="w-4 h-4"></i>
+          <span>匯入還原</span>
+          <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRM MODAL -->
+  <div id="confirmDeleteModal" class="fixed inset-0 z-50 hidden bg-[#262220]/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-[#FFFFFF] border border-[#EAE2D6] rounded-2xl p-5 max-w-xs w-full shadow-xl space-y-4 text-center">
+      <h3 class="font-serif-diary font-bold text-sm text-[#262220]">確定要刪除這篇貼文嗎？</h3>
+      <p class="text-xs text-[#8A7F78]">刪除後照片與留言將無法復原。</p>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="cancelDeleteBtn" type="button" class="py-2 rounded-xl border border-[#EAE2D6] text-xs font-medium text-[#262220]">取消</button>
+        <button id="confirmDeleteBtn" type="button" class="py-2 rounded-xl bg-[#D96B52] text-white text-xs font-medium">刪除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden bg-[#262220] text-white text-xs font-medium px-4 py-2 rounded-full shadow-lg"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'couple_diary_ig_v4';
+      const DISMISSED_KEY = 'couple_diary_otd_dismissed';
+
+      const nowInit = new Date();
+      const DEFAULT_STATE = {
+        activeRole: 'wife',
+        activeNav: 'feed',
+        activeFilter: 'all',
+        profileTab: 'posts',
+        searchQuery: '',
+        calendarYear: nowInit.getFullYear(),
+        calendarMonth: nowInit.getMonth(),
+        selectedDate: null,
+        profile: {
+          appTitle: '我們的小日子',
+          husbandName: '老公',
+          wifeName: '老婆',
+          husbandAvatar: 'data:image/jpeg;base64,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',
+          wifeAvatar: 'data:image/jpeg;base64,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',
+          anniversaryDate: '2023-05-20',
+          bio: '記錄我們平凡又閃亮的小日子 ☀️'
+        },
+        posts: []
+      };
+
+      let state = loadState();
+      let composerPhotoData = '';
+      let composerMood = '🥰 幸福';
+      let pendingDeletePostId = null;
+      let storyList = [];
+      let storyIndex = 0;
+      let otdList = [];
+      let otdIndex = 0;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.posts) && parsed.profile) {
+              return { ...DEFAULT_STATE, ...parsed };
+            }
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          showToast('儲存空間已滿，建議先匯出備份');
+        }
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => toast.classList.add('hidden'), 2500);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getTodayParts() {
+        const d = new Date();
+        return {
+          year: d.getFullYear(),
+          mmdd: `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
+          full: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
+          lastYearFull: `${d.getFullYear() - 1}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+        };
+      }
+
+      // Find posts from 1+ years ago on this exact month & day
+      function getOnThisDayMemories() {
+        const today = getTodayParts();
+        return state.posts
+          .filter(p => {
+            if (!p.date) return false;
+            const [y] = p.date.split('-').map(Number);
+            const mmdd = p.date.slice(5);
+            return y < today.year && mmdd === today.mmdd;
+          })
+          .sort((a, b) => b.date.localeCompare(a.date));
+      }
+
+      function getDaysTogether() {
+        const start = new Date(state.profile.anniversaryDate || '2023-05-20');
+        const diff = Math.floor((new Date() - start) / (1000 * 60 * 60 * 24));
+        return Math.max(1, diff + 1);
+      }
+
+      function formatDisplayDate(dateStr) {
+        if (!dateStr) return '';
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        const wk = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+        return `${y}.${String(m).padStart(2, '0')}.${String(d).padStart(2, '0')} ${wk[dt.getDay()]}`;
+      }
+
+      function getAuthorInfo(role) {
+        return role === 'husband'
+          ? { name: state.profile.husbandName, avatar: state.profile.husbandAvatar }
+          : { name: state.profile.wifeName, avatar: state.profile.wifeAvatar };
+      }
+
+      function renderHeader() {
+        document.getElementById('headerTitleBadge').textContent = state.profile.appTitle;
+        document.getElementById('switchHusbandName').textContent = state.profile.husbandName;
+        document.getElementById('switchWifeName').textContent = state.profile.wifeName;
+        document.getElementById('filterHusbandLabel').textContent = `${state.profile.husbandName}發的`;
+        document.getElementById('filterWifeLabel').textContent = `${state.profile.wifeName}發的`;
+
+        const hBtn = document.getElementById('switchHusbandBtn');
+        const wBtn = document.getElementById('switchWifeBtn');
+        if (state.activeRole === 'husband') {
+          hBtn.className = 'flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold bg-[#FFFFFF] text-[#262220] shadow-xs';
+          wBtn.className = 'flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium text-[#8A7F78]';
+        } else {
+          wBtn.className = 'flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold bg-[#FFFFFF] text-[#262220] shadow-xs';
+          hBtn.className = 'flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium text-[#8A7F78]';
+        }
+
+        const otd = getOnThisDayMemories();
+        document.getElementById('onThisDayDot').classList.toggle('hidden', otd.length === 0);
+      }
+
+      // Open On-This-Day Automatic Popup
+      function openOnThisDayPopup(list) {
+        if (!list || list.length === 0) return;
+        otdList = list;
+        otdIndex = 0;
+        renderOnThisDaySlide();
+        document.getElementById('onThisDayModal').classList.remove('hidden');
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function renderOnThisDaySlide() {
+        const post = otdList[otdIndex];
+        if (!post) return;
+        const todayYear = new Date().getFullYear();
+        const postYear = Number(post.date.split('-')[0]);
+        const yearsAgo = Math.max(1, todayYear - postYear);
+        const author = getAuthorInfo(post.author);
+
+        document.getElementById('onThisDayTitle').textContent = `${yearsAgo} 年前的今天`;
+        document.getElementById('onThisDayCounter').textContent = `${otdIndex + 1} / ${otdList.length}`;
+        document.getElementById('onThisDayPrevBtn').disabled = otdIndex === 0;
+        document.getElementById('onThisDayPrevBtn').classList.toggle('opacity-40', otdIndex === 0);
+        document.getElementById('onThisDayNextBtn').textContent = otdIndex < otdList.length - 1 ? '下一篇' : '收下回憶';
+
+        const body = document.getElementById('onThisDayModalBody');
+        body.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <img src="${author.avatar}" alt="${escapeHtml(author.name)}" class="w-8 h-8 rounded-full object-cover" />
+            <div>
+              <p class="text-xs font-bold text-[#262220]">${escapeHtml(author.name)} · ${escapeHtml(post.mood)}</p>
+              <p class="text-[11px] text-[#8A7F78]">${formatDisplayDate(post.date)} ${escapeHtml(post.weather)}</p>
+            </div>
+          </div>
+          ${post.photo ? `<img src="${post.photo}" alt="那年今日照片" class="w-full max-h-64 object-cover rounded-2xl border border-[#EAE2D6]" />` : ''}
+          <div class="diary-note-box rounded-xl px-3 py-2 border border-[#F0E8DC] text-xs text-[#262220] whitespace-pre-line">${escapeHtml(post.caption)}</div>
+          ${post.location ? `<p class="text-[11px] text-[#D96B52] font-medium">📍 ${escapeHtml(post.location)}</p>` : ''}
+        `;
+      }
+
+      function checkAndAutoShowOnThisDay() {
+        const otd = getOnThisDayMemories();
+        if (otd.length === 0) return;
+        const todayStr = getTodayParts().full;
+        try {
+          if (sessionStorage.getItem(DISMISSED_KEY) === todayStr) return;
+        } catch (e) {}
+        openOnThisDayPopup(otd);
+      }
+
+      // IG Stories Tray
+      function renderStoriesTray() {
+        const tray = document.getElementById('storiesTray');
+        tray.innerHTML = '';
+        const otd = getOnThisDayMemories();
+
+        const storyGroups = [
+          {
+            label: otd.length > 0 ? `那年今日(${otd.length})` : '那年今日',
+            img: otd[0]?.photo || state.profile.wifeAvatar,
+            ring: otd.length > 0,
+            isOtd: true,
+            posts: otd
+          },
+          {
+            label: '★ 珍藏集',
+            img: state.posts.find(p => p.starred && p.photo)?.photo || state.profile.husbandAvatar,
+            ring: state.posts.some(p => p.starred),
+            posts: state.posts.filter(p => p.starred)
+          },
+          {
+            label: state.profile.husbandName,
+            img: state.profile.husbandAvatar,
+            ring: state.posts.some(p => p.author === 'husband'),
+            posts: state.posts.filter(p => p.author === 'husband')
+          },
+          {
+            label: state.profile.wifeName,
+            img: state.profile.wifeAvatar,
+            ring: state.posts.some(p => p.author === 'wife'),
+            posts: state.posts.filter(p => p.author === 'wife')
+          }
+        ];
+
+        storyGroups.forEach(group => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'flex flex-col items-center gap-1 w-16 shrink-0';
+          btn.innerHTML = `
+            <div class="${group.ring ? 'story-ring' : 'story-ring-seen'} rounded-full">
+              <div class="bg-white p-0.5 rounded-full">
+                <img src="${group.img}" alt="${escapeHtml(group.label)}" class="w-14 h-14 rounded-full object-cover" />
+              </div>
+            </div>
+            <span class="text-[11px] text-[#262220] truncate w-full text-center">${escapeHtml(group.label)}</span>
+          `;
+          btn.addEventListener('click', () => {
+            if (group.isOtd) {
+              if (group.posts.length > 0) openOnThisDayPopup(group.posts);
+              else showToast('滿一年的今天有貼文時，就會出現在這裡喔');
+              return;
+            }
+            if (group.posts.length === 0) {
+              showToast('這個分類還沒有貼文喔');
+              return;
+            }
+            openStoryViewer(group.posts);
+          });
+          tray.appendChild(btn);
+        });
+      }
+
+      function openStoryViewer(posts) {
+        storyList = posts.filter(p => p.photo);
+        if (storyList.length === 0) storyList = posts;
+        if (storyList.length === 0) return;
+        storyIndex = 0;
+        renderStorySlide();
+        document.getElementById('storyModal').classList.remove('hidden');
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function renderStorySlide() {
+        const post = storyList[storyIndex];
+        if (!post) return;
+        const author = getAuthorInfo(post.author);
+        document.getElementById('storyProgressBars').innerHTML = storyList.map((_, i) => `
+          <div class="h-0.5 flex-1 rounded-full ${i <= storyIndex ? 'bg-white' : 'bg-white/30'}"></div>
+        `).join('');
+        document.getElementById('storyAuthorAvatar').src = author.avatar;
+        document.getElementById('storyAuthorName').textContent = author.name;
+        document.getElementById('storyDateText').textContent = `${formatDisplayDate(post.date)} · ${post.weather}`;
+        document.getElementById('storyPhoto').src = post.photo || author.avatar;
+        document.getElementById('storyMoodBadge').textContent = post.mood;
+        document.getElementById('storyLocationText').textContent = post.location ? `📍 ${post.location}` : '';
+        document.getElementById('storyCaptionText').textContent = post.caption;
+      }
+
+      function createIGPostElement(post, isModal = false) {
+        const author = getAuthorInfo(post.author);
+        const isLiked = post.likedBy.includes(state.activeRole);
+
+        const article = document.createElement('article');
+        article.className = 'bg-[#FFFFFF] pb-3';
+        article.dataset.postId = post.id;
+
+        const likedNames = post.likedBy.map(r => getAuthorInfo(r).name).join('、');
+        const tagsHtml = (post.tags || [])
+          .map(t => `<span class="text-[#D96B52]">${escapeHtml(t.startsWith('#') ? t : '#' + t)}</span>`)
+          .join(' ');
+
+        const commentsHtml = (post.comments || []).map(c => {
+          const ca = getAuthorInfo(c.author);
+          return `
+            <div class="text-xs leading-relaxed">
+              <span class="font-semibold text-[#262220] mr-1">${escapeHtml(ca.name)}</span>
+              <span class="text-[#262220]">${escapeHtml(c.text)}</span>
+              <span class="text-[10px] text-[#A89D96] ml-1.5">${escapeHtml(c.time)}</span>
+            </div>
+          `;
+        }).join('');
+
+        article.innerHTML = `
+          <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="story-ring rounded-full shrink-0">
+                <img src="${author.avatar}" alt="${escapeHtml(author.name)}" class="w-8 h-8 rounded-full object-cover ring-2 ring-white" />
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-bold text-[#262220]">${escapeHtml(author.name)}</span>
+                  <span class="text-[11px] text-[#8A7F78]">· ${escapeHtml(post.mood)}</span>
+                </div>
+                <p class="text-[11px] text-[#8A7F78] truncate">${post.location ? `📍 ${escapeHtml(post.location)} · ` : ''}${formatDisplayDate(post.date)} ${escapeHtml(post.weather)}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" class="edit-post-btn p-1.5 text-[#8A7F78] hover:text-[#262220]" aria-label="編輯貼文">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+              </button>
+              <button type="button" class="delete-post-btn p-1.5 text-[#8A7F78] hover:text-[#D96B52]" aria-label="刪除貼文">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          ${post.photo ? `
+            <div class="relative bg-[#FAF7F2] select-none cursor-pointer photo-double-tap">
+              <img src="${post.photo}" alt="貼文照片" class="w-full max-h-[460px] object-cover block" loading="lazy" />
+              <div class="heart-overlay pointer-events-none hidden absolute top-1/2 left-1/2 text-6xl drop-shadow-lg">❤️</div>
+            </div>
+          ` : ''}
+
+          <div class="px-3.5 pt-2.5 pb-1 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <button type="button" class="like-btn flex items-center gap-1 text-[#262220]" aria-label="按讚">
+                <i data-lucide="heart" class="w-6 h-6 transition-transform active:scale-125 ${isLiked ? 'fill-[#D96B52] text-[#D96B52]' : ''}"></i>
+              </button>
+              <button type="button" class="focus-comment-btn text-[#262220]" aria-label="留言">
+                <i data-lucide="message-circle" class="w-6 h-6"></i>
+              </button>
+              <button type="button" class="story-open-btn text-[#262220]" title="以限動模式觀看" aria-label="以限動模式觀看">
+                <i data-lucide="play-circle" class="w-6 h-6"></i>
+              </button>
+            </div>
+            <button type="button" class="star-btn text-[#262220]" aria-label="珍藏貼文">
+              <i data-lucide="bookmark" class="w-6 h-6 ${post.starred ? 'fill-[#262220] text-[#262220]' : ''}"></i>
+            </button>
+          </div>
+
+          <div class="px-3.5 space-y-1.5">
+            ${post.likedBy.length > 0 ? `<p class="text-xs font-semibold text-[#262220]">${escapeHtml(likedNames)} 都喜歡</p>` : ''}
+            <div class="diary-note-box rounded-xl px-3 py-1.5 border border-[#F0E8DC] text-xs text-[#262220]">
+              <span class="font-bold mr-1">${escapeHtml(author.name)}</span>
+              <span class="whitespace-pre-line break-words">${escapeHtml(post.caption)}</span>
+              ${tagsHtml ? `<div class="mt-1 space-x-1.5 font-medium">${tagsHtml}</div>` : ''}
+            </div>
+            ${commentsHtml ? `<div class="space-y-1 pt-1">${commentsHtml}</div>` : ''}
+            <form class="comment-form flex items-center gap-2 pt-1">
+              <img src="${getAuthorInfo(state.activeRole).avatar}" alt="" class="w-5 h-5 rounded-full object-cover shrink-0" />
+              <input type="text" placeholder="以${escapeHtml(getAuthorInfo(state.activeRole).name)}身分留言..." class="comment-input flex-1 text-xs py-1 bg-transparent text-[#262220] placeholder-[#A89D96] focus:outline-none" />
+              <button type="submit" class="text-xs font-semibold text-[#D96B52] hover:text-[#B8543D] shrink-0">發佈</button>
+            </form>
+          </div>
+        `;
+
+        article.querySelector('.like-btn').addEventListener('click', () => toggleLike(post.id, isModal));
+        article.querySelector('.star-btn').addEventListener('click', () => toggleStar(post.id, isModal));
+        article.querySelector('.story-open-btn').addEventListener('click', () => openStoryViewer([post]));
+
+        const photoTap = article.querySelector('.photo-double-tap');
+        if (photoTap) {
+          let lastTap = 0;
+          photoTap.addEventListener('click', () => {
+            const now = Date.now();
+            if (now - lastTap < 320) {
+              if (!post.likedBy.includes(state.activeRole)) toggleLike(post.id, isModal);
+              const overlay = photoTap.querySelector('.heart-overlay');
+              overlay.classList.remove('hidden', 'heart-burst');
+              void overlay.offsetWidth;
+              overlay.classList.add('heart-burst');
+            }
+            lastTap = now;
+          });
+        }
+
+        const commentInput = article.querySelector('.comment-input');
+        article.querySelector('.focus-comment-btn').addEventListener('click', () => commentInput.focus());
+        article.querySelector('.comment-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const text = commentInput.value.trim();
+          if (!text) return;
+          addComment(post.id, text, isModal);
+        });
+
+        article.querySelector('.edit-post-btn').addEventListener('click', () => openComposer(post));
+        article.querySelector('.delete-post-btn').addEventListener('click', () => {
+          pendingDeletePostId = post.id;
+          document.getElementById('confirmDeleteModal').classList.remove('hidden');
+        });
+
+        return article;
+      }
+
+      function toggleLike(postId, refreshModal = false) {
+        const post = state.posts.find(p => p.id === postId);
+        if (!post) return;
+        const idx = post.likedBy.indexOf(state.activeRole);
+        if (idx >= 0) post.likedBy.splice(idx, 1);
+        else post.likedBy.push(state.activeRole);
+        saveState();
+        renderAll();
+        if (refreshModal) openDetailModal(postId);
+      }
+
+      function toggleStar(postId, refreshModal = false) {
+        const post = state.posts.find(p => p.id === postId);
+        if (!post) return;
+        post.starred = !post.starred;
+        saveState();
+        showToast(post.starred ? '已加入珍藏回憶 🔖' : '已從珍藏移除');
+        renderAll();
+        if (refreshModal) openDetailModal(postId);
+      }
+
+      function addComment(postId, text, refreshModal = false) {
+        const post = state.posts.find(p => p.id === postId);
+        if (!post) return;
+        const now = new Date();
+        const t = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        post.comments.push({ id: 'c_' + Date.now(), author: state.activeRole, text, time: t });
+        saveState();
+        renderAll();
+        if (refreshModal) openDetailModal(postId);
+      }
+
+      function renderFeed() {
+        renderStoriesTray();
+        document.querySelectorAll('.filter-pill').forEach(btn => {
+          const active = btn.dataset.filter === state.activeFilter;
+          btn.className = active
+            ? 'filter-pill px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap bg-[#262220] text-white'
+            : 'filter-pill px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap bg-[#FFFFFF] border border-[#EAE2D6] text-[#8A7F78]';
+        });
+
+        const list = state.posts
+          .filter(p => {
+            if (state.activeFilter === 'starred' && !p.starred) return false;
+            if (state.activeFilter === 'husband' && p.author !== 'husband') return false;
+            if (state.activeFilter === 'wife' && p.author !== 'wife') return false;
+            return true;
+          })
+          .sort((a, b) => b.date.localeCompare(a.date));
+
+        const container = document.getElementById('feedContainer');
+        container.innerHTML = '';
+        if (list.length === 0) {
+          const emptyCard = document.createElement('div');
+          emptyCard.className = 'p-10 text-center bg-[#FFFFFF] space-y-3';
+          emptyCard.innerHTML = `
+            <p class="text-3xl">📔</p>
+            <h3 class="font-serif-diary font-bold text-sm text-[#262220]">屬於你們的專屬 IG 還是空白的</h3>
+            <p class="text-xs text-[#8A7F78] leading-relaxed">發佈今天的生活照片與日記吧！<br/>滿一年的同一天打開，還會自動跳出「那年今日」回顧喔。</p>
+            <button type="button" id="emptyWriteBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#D96B52] text-white text-xs font-semibold shadow-xs">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>發佈第一篇貼文</span>
+            </button>
+          `;
+          container.appendChild(emptyCard);
+          emptyCard.querySelector('#emptyWriteBtn').addEventListener('click', () => openComposer());
+          return;
+        }
+        list.forEach(p => container.appendChild(createIGPostElement(p)));
+      }
+
+      function renderExplore() {
+        const allTags = new Set();
+        state.posts.forEach(p => (p.tags || []).forEach(t => allTags.add(t)));
+        const tagsRow = document.getElementById('exploreTagsRow');
+        tagsRow.innerHTML = '';
+        ['全部', ...Array.from(allTags)].forEach(tag => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isAll = tag === '全部';
+          const active = (isAll && !state.searchQuery) || state.searchQuery === tag;
+          btn.className = active
+            ? 'px-3 py-1 rounded-full text-xs font-semibold bg-[#262220] text-white whitespace-nowrap'
+            : 'px-3 py-1 rounded-full text-xs bg-[#FFFFFF] border border-[#EAE2D6] text-[#8A7F78] whitespace-nowrap';
+          btn.textContent = tag;
+          btn.addEventListener('click', () => {
+            state.searchQuery = isAll ? '' : tag;
+            document.getElementById('searchInput').value = state.searchQuery;
+            renderExplore();
+          });
+          tagsRow.appendChild(btn);
+        });
+
+        const q = state.searchQuery.trim().toLowerCase();
+        const items = state.posts
+          .filter(p => {
+            if (!q) return true;
+            const hay = `${p.caption} ${p.location || ''} ${p.mood} ${(p.tags || []).join(' ')}`.toLowerCase();
+            return hay.includes(q);
+          })
+          .sort((a, b) => b.date.localeCompare(a.date));
+
+        const grid = document.getElementById('exploreGridContainer');
+        grid.innerHTML = '';
+        if (items.length === 0) {
+          grid.innerHTML = `<div class="col-span-3 py-12 text-center text-xs text-[#8A7F78]">目前還沒有符合的貼文</div>`;
+          return;
+        }
+        items.forEach(p => {
+          const tile = document.createElement('button');
+          tile.type = 'button';
+          tile.className = 'aspect-square bg-[#FFFFFF] overflow-hidden relative group';
+          tile.innerHTML = p.photo
+            ? `<img src="${p.photo}" alt="回憶" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />`
+            : `<div class="w-full h-full p-2 flex items-center justify-center bg-[#FAF7F2] text-[11px] text-[#262220] text-center">${escapeHtml(p.caption.slice(0, 28))}...</div>`;
+          tile.addEventListener('click', () => openDetailModal(p.id));
+          grid.appendChild(tile);
+        });
+      }
+
+      function renderMemories() {
+        const otd = getOnThisDayMemories();
+        const otdBtn = document.getElementById('openOnThisDayPopupBtn');
+        const otdBody = document.getElementById('onThisDaySectionBody');
+        otdBtn.classList.toggle('hidden', otd.length === 0);
+        otdBody.innerHTML = '';
+
+        if (otd.length > 0) {
+          otd.forEach((mem, idx) => {
+            const yearsAgo = Math.max(1, new Date().getFullYear() - Number(mem.date.split('-')[0]));
+            const author = getAuthorInfo(mem.author);
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'w-full text-left flex gap-3 items-center bg-[#FAF7F2] hover:bg-[#F4EFE6] p-2.5 rounded-xl border border-[#EAE2D6] transition-colors mb-2 last:mb-0';
+            card.innerHTML = `
+              ${mem.photo ? `<img src="${mem.photo}" alt="" class="w-16 h-16 rounded-lg object-cover shrink-0" />` : ''}
+              <div class="min-w-0 flex-1 space-y-1">
+                <p class="text-[11px] font-semibold text-[#D96B52]">${yearsAgo} 年前的今天 · ${escapeHtml(author.name)}</p>
+                <p class="text-xs text-[#262220] line-clamp-2">${escapeHtml(mem.caption)}</p>
+              </div>
+            `;
+            card.addEventListener('click', () => {
+              otdList = otd;
+              otdIndex = idx;
+              renderOnThisDaySlide();
+              document.getElementById('onThisDayModal').classList.remove('hidden');
+              if (window.lucide) window.lucide.createIcons();
+            });
+            otdBody.appendChild(card);
+          });
+        } else {
+          const today = getTodayParts();
+          otdBody.innerHTML = `
+            <div class="bg-[#FAF7F2] rounded-xl p-3.5 border border-[#EAE2D6] space-y-2.5">
+              <p class="text-xs text-[#262220] leading-relaxed">今天（${today.mmdd.replace('-', '月')}日）還沒有去年或更早的貼文。只要你們發過貼文，隔年同一天打開 App 就會自動跳出回憶視窗！</p>
+              <button id="backdateLastYearBtn" type="button" class="text-xs font-semibold text-[#D96B52] hover:underline flex items-center gap-1">
+                <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
+                <span>補發一篇「去年的今天 (${today.lastYearFull})」試試看</span>
+              </button>
+            </div>
+          `;
+          otdBody.querySelector('#backdateLastYearBtn').addEventListener('click', () => {
+            openComposer(null, today.lastYearFull);
+          });
+        }
+
+        // Calendar
+        const y = state.calendarYear;
+        const m = state.calendarMonth;
+        document.getElementById('calendarMonthLabel').textContent = `${y}年 ${m + 1}月`;
+        const firstDay = new Date(y, m, 1).getDay();
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        const grid = document.getElementById('calendarGrid');
+        grid.innerHTML = '';
+
+        const prefix = `${y}-${String(m + 1).padStart(2, '0')}`;
+        const byDay = {};
+        state.posts.forEach(p => {
+          if (p.date.startsWith(prefix)) {
+            byDay[p.date] = byDay[p.date] || [];
+            byDay[p.date].push(p);
+          }
+        });
+
+        for (let i = 0; i < firstDay; i++) grid.appendChild(document.createElement('div'));
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dateStr = `${prefix}-${String(d).padStart(2, '0')}`;
+          const has = (byDay[dateStr] || []).length > 0;
+          const sel = state.selectedDate === dateStr;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `h-10 rounded-xl flex flex-col items-center justify-center text-xs transition-all ${
+            sel ? 'bg-[#D96B52] text-white font-bold' : has ? 'bg-[#FAF7F2] border border-[#EAE2D6] text-[#262220] font-semibold' : 'text-[#8A7F78] hover:bg-[#FAF7F2]'
+          }`;
+          btn.innerHTML = `<span>${d}</span>${has ? `<span class="w-1 h-1 rounded-full mt-0.5 ${sel ? 'bg-white' : 'bg-[#D96B52]'}"></span>` : '<span class="w-1 h-1 mt-0.5"></span>'}`;
+          btn.addEventListener('click', () => {
+            state.selectedDate = sel ? null : dateStr;
+            renderMemories();
+            if (window.lucide) window.lucide.createIcons();
+          });
+          grid.appendChild(btn);
+        }
+
+        const heading = document.getElementById('selectedDateHeading');
+        const listEl = document.getElementById('calendarPostsContainer');
+        listEl.innerHTML = '';
+        const matched = state.selectedDate
+          ? state.posts.filter(p => p.date === state.selectedDate)
+          : state.posts.filter(p => p.date.startsWith(prefix)).sort((a, b) => b.date.localeCompare(a.date));
+        heading.textContent = state.selectedDate ? `${state.selectedDate} 的回憶` : `${m + 1}月貼文`;
+
+        if (matched.length === 0) {
+          listEl.innerHTML = `<p class="text-xs text-[#8A7F78] text-center py-6 bg-[#FFFFFF] rounded-2xl border border-[#EAE2D6]">這段時間還沒有貼文</p>`;
+        } else {
+          matched.forEach(p => {
+            const wrap = document.createElement('div');
+            wrap.className = 'rounded-2xl overflow-hidden border border-[#EAE2D6]';
+            wrap.appendChild(createIGPostElement(p));
+            listEl.appendChild(wrap);
+          });
+        }
+      }
+
+      function renderProfile() {
+        document.getElementById('statTotalPosts').textContent = state.posts.length;
+        document.getElementById('statDaysTogether').textContent = getDaysTogether();
+        document.getElementById('statTotalLikes').textContent = state.posts.reduce((s, p) => s + p.likedBy.length, 0);
+        document.getElementById('profileCoupleTitle').textContent = `${state.profile.husbandName} & ${state.profile.wifeName}`;
+        document.getElementById('profileBioText').textContent = state.profile.bio;
+
+        const tabPosts = document.getElementById('profileTabPosts');
+        const tabSaved = document.getElementById('profileTabSaved');
+        tabPosts.className = state.profileTab === 'posts'
+          ? 'py-2.5 flex items-center justify-center gap-1.5 text-xs font-semibold border-b-2 border-[#262220] text-[#262220]'
+          : 'py-2.5 flex items-center justify-center gap-1.5 text-xs font-medium border-b-2 border-transparent text-[#8A7F78]';
+        tabSaved.className = state.profileTab === 'saved'
+          ? 'py-2.5 flex items-center justify-center gap-1.5 text-xs font-semibold border-b-2 border-[#262220] text-[#262220]'
+          : 'py-2.5 flex items-center justify-center gap-1.5 text-xs font-medium border-b-2 border-transparent text-[#8A7F78]';
+
+        const items = state.posts
+          .filter(p => state.profileTab === 'posts' || p.starred)
+          .sort((a, b) => b.date.localeCompare(a.date));
+
+        const grid = document.getElementById('profileGridContainer');
+        grid.innerHTML = '';
+        if (items.length === 0) {
+          grid.innerHTML = `<div class="col-span-3 py-12 text-center text-xs text-[#8A7F78]">這裡還沒有貼文</div>`;
+          return;
+        }
+        items.forEach(p => {
+          const tile = document.createElement('button');
+          tile.type = 'button';
+          tile.className = 'aspect-square bg-[#FAF7F2] overflow-hidden relative';
+          tile.innerHTML = p.photo
+            ? `<img src="${p.photo}" alt="貼文縮圖" class="w-full h-full object-cover" />`
+            : `<div class="w-full h-full p-2 flex items-center justify-center text-[11px] text-[#262220] text-center">${escapeHtml(p.caption.slice(0, 24))}...</div>`;
+          tile.addEventListener('click', () => openDetailModal(p.id));
+          grid.appendChild(tile);
+        });
+      }
+
+      function renderNav() {
+        const views = {
+          feed: document.getElementById('viewFeed'),
+          explore: document.getElementById('viewExplore'),
+          memories: document.getElementById('viewMemories'),
+          profile: document.getElementById('viewProfile')
+        };
+        Object.keys(views).forEach(k => views[k].classList.toggle('hidden', state.activeNav !== k));
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const active = btn.dataset.nav === state.activeNav;
+          btn.className = active
+            ? 'nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] px-3 py-1 font-bold text-[#262220]'
+            : 'nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] px-3 py-1 font-medium text-[#8A7F78]';
+        });
+      }
+
+      function renderAll() {
+        renderHeader();
+        renderNav();
+        if (state.activeNav === 'feed') renderFeed();
+        if (state.activeNav === 'explore') renderExplore();
+        if (state.activeNav === 'memories') renderMemories();
+        if (state.activeNav === 'profile') renderProfile();
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function openComposer(postToEdit = null, presetDate = null) {
+        const modal = document.getElementById('composerModal');
+        document.getElementById('editPostId').value = postToEdit ? postToEdit.id : '';
+        if (postToEdit) {
+          document.getElementById('composerModalTitle').textContent = '編輯貼文';
+          document.getElementById('composerDate').value = postToEdit.date;
+          document.getElementById('composerWeather').value = postToEdit.weather || '☀️ 晴朗';
+          document.getElementById('composerCaption').value = postToEdit.caption || '';
+          document.getElementById('composerLocation').value = postToEdit.location || '';
+          document.getElementById('composerTags').value = (postToEdit.tags || []).join(' ');
+          composerMood = postToEdit.mood || '🥰 幸福';
+          composerPhotoData = postToEdit.photo || '';
+        } else {
+          document.getElementById('composerModalTitle').textContent = `以「${getAuthorInfo(state.activeRole).name}」發佈貼文`;
+          document.getElementById('composerDate').value = presetDate || getTodayParts().full;
+          document.getElementById('composerWeather').value = '☀️ 晴朗';
+          document.getElementById('composerCaption').value = '';
+          document.getElementById('composerLocation').value = '';
+          document.getElementById('composerTags').value = '#夫妻日常';
+          composerMood = '🥰 幸福';
+          composerPhotoData = '';
+        }
+        updateComposerPhotoUI();
+        updateMoodButtons();
+        modal.classList.remove('hidden');
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function updateComposerPhotoUI() {
+        const wrap = document.getElementById('photoPreviewWrap');
+        const ph = document.getElementById('photoPlaceholder');
+        const img = document.getElementById('composerPhotoPreview');
+        if (composerPhotoData) {
+          img.src = composerPhotoData;
+          wrap.classList.remove('hidden');
+          ph.classList.add('hidden');
+        } else {
+          img.src = '';
+          wrap.classList.add('hidden');
+          ph.classList.remove('hidden');
+        }
+      }
+
+      function updateMoodButtons() {
+        document.querySelectorAll('.mood-btn').forEach(btn => {
+          const active = btn.dataset.mood === composerMood;
+          btn.className = active
+            ? 'mood-btn px-2.5 py-1 rounded-full text-xs border border-[#D96B52] bg-[#FCEEE9] text-[#D96B52] font-semibold'
+            : 'mood-btn px-2.5 py-1 rounded-full text-xs border border-[#EAE2D6] bg-[#FAF7F2] text-[#8A7F78]';
+        });
+      }
+
+      function compressImageFile(file, callback) {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            const maxDim = 720;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            callback(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function openDetailModal(postId) {
+        const post = state.posts.find(p => p.id === postId);
+        if (!post) return;
+        const body = document.getElementById('detailModalBody');
+        body.innerHTML = '';
+        body.appendChild(createIGPostElement(post, true));
+        document.getElementById('detailModal').classList.remove('hidden');
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      // Event Bindings
+      document.getElementById('switchHusbandBtn').addEventListener('click', () => {
+        state.activeRole = 'husband';
+        saveState();
+        renderAll();
+        showToast(`已切換為「${state.profile.husbandName}」`);
+      });
+
+      document.getElementById('switchWifeBtn').addEventListener('click', () => {
+        state.activeRole = 'wife';
+        saveState();
+        renderAll();
+        showToast(`已切換為「${state.profile.wifeName}」`);
+      });
+
+      document.getElementById('headerOnThisDayBtn').addEventListener('click', () => {
+        const otd = getOnThisDayMemories();
+        if (otd.length > 0) openOnThisDayPopup(otd);
+        else showToast('滿一年的今天有貼文時，就會在這裡跳出回顧喔');
+      });
+
+      document.getElementById('openOnThisDayPopupBtn').addEventListener('click', () => {
+        openOnThisDayPopup(getOnThisDayMemories());
+      });
+
+      function dismissOnThisDay() {
+        document.getElementById('onThisDayModal').classList.add('hidden');
+        try { sessionStorage.setItem(DISMISSED_KEY, getTodayParts().full); } catch (e) {}
+      }
+
+      document.getElementById('closeOnThisDayBtn').addEventListener('click', dismissOnThisDay);
+      document.getElementById('onThisDayPrevBtn').addEventListener('click', () => {
+        if (otdIndex > 0) { otdIndex--; renderOnThisDaySlide(); }
+      });
+      document.getElementById('onThisDayNextBtn').addEventListener('click', () => {
+        if (otdIndex < otdList.length - 1) { otdIndex++; renderOnThisDaySlide(); }
+        else dismissOnThisDay();
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeNav = btn.dataset.nav;
+          saveState();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      document.getElementById('navComposeBtn').addEventListener('click', () => openComposer());
+      document.getElementById('closeComposerBtn').addEventListener('click', () => document.getElementById('composerModal').classList.add('hidden'));
+
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeFilter = btn.dataset.filter;
+          renderFeed();
+          if (window.lucide) window.lucide.createIcons();
+        });
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderExplore();
+      });
+
+      document.getElementById('prevMonthBtn').addEventListener('click', () => {
+        state.calendarMonth--;
+        if (state.calendarMonth < 0) { state.calendarMonth = 11; state.calendarYear--; }
+        state.selectedDate = null;
+        renderMemories();
+        if (window.lucide) window.lucide.createIcons();
+      });
+
+      document.getElementById('nextMonthBtn').addEventListener('click', () => {
+        state.calendarMonth++;
+        if (state.calendarMonth > 11) { state.calendarMonth = 0; state.calendarYear++; }
+        state.selectedDate = null;
+        renderMemories();
+        if (window.lucide) window.lucide.createIcons();
+      });
+
+      document.getElementById('writeOnSelectedDateBtn').addEventListener('click', () => openComposer(null, state.selectedDate));
+
+      document.getElementById('profileTabPosts').addEventListener('click', () => {
+        state.profileTab = 'posts';
+        renderProfile();
+      });
+
+      document.getElementById('profileTabSaved').addEventListener('click', () => {
+        state.profileTab = 'saved';
+        renderProfile();
+      });
+
+      document.getElementById('openEditProfileBtn').addEventListener('click', () => {
+        document.getElementById('inputHusbandName').value = state.profile.husbandName;
+        document.getElementById('inputWifeName').value = state.profile.wifeName;
+        document.getElementById('inputAppTitle').value = state.profile.appTitle;
+        document.getElementById('inputAnniversary').value = state.profile.anniversaryDate;
+        document.getElementById('inputBio').value = state.profile.bio;
+        document.getElementById('editProfileModal').classList.remove('hidden');
+      });
+      document.getElementById('closeEditProfileBtn').addEventListener('click', () => document.getElementById('editProfileModal').classList.add('hidden'));
+
+      document.getElementById('openBackupModalBtn').addEventListener('click', () => document.getElementById('backupModal').classList.remove('hidden'));
+      document.getElementById('closeBackupBtn').addEventListener('click', () => document.getElementById('backupModal').classList.add('hidden'));
+
+      document.getElementById('closeStoryBtn').addEventListener('click', () => document.getElementById('storyModal').classList.add('hidden'));
+      document.getElementById('storyPrevZone').addEventListener('click', () => {
+        if (storyIndex > 0) { storyIndex--; renderStorySlide(); }
+      });
+      document.getElementById('storyNextZone').addEventListener('click', () => {
+        if (storyIndex < storyList.length - 1) { storyIndex++; renderStorySlide(); }
+        else document.getElementById('storyModal').classList.add('hidden');
+      });
+
+      document.querySelectorAll('.mood-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          composerMood = btn.dataset.mood;
+          updateMoodButtons();
+        });
+      });
+
+      document.getElementById('composerPhotoInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        compressImageFile(file, (dataUrl) => {
+          composerPhotoData = dataUrl;
+          updateComposerPhotoUI();
+        });
+        e.target.value = '';
+      });
+
+      document.getElementById('removePhotoBtn').addEventListener('click', () => {
+        composerPhotoData = '';
+        updateComposerPhotoUI();
+      });
+
+      document.getElementById('composerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editPostId').value;
+        const date = document.getElementById('composerDate').value;
+        const weather = document.getElementById('composerWeather').value;
+        const caption = document.getElementById('composerCaption').value.trim();
+        const location = document.getElementById('composerLocation').value.trim();
+        const rawTags = document.getElementById('composerTags').value.trim();
+        const tags = rawTags ? rawTags.split(/\s+/).map(t => t.startsWith('#') ? t : '#' + t) : [];
+        if (!caption) return;
+
+        if (editId) {
+          const post = state.posts.find(p => p.id === editId);
+          if (post) {
+            post.date = date;
+            post.weather = weather;
+            post.mood = composerMood;
+            post.caption = caption;
+            post.location = location;
+            post.tags = tags;
+            post.photo = composerPhotoData;
+          }
+          showToast('貼文已更新 ✨');
+        } else {
+          state.posts.unshift({
+            id: 'post_' + Date.now(),
+            author: state.activeRole,
+            date,
+            weather,
+            mood: composerMood,
+            location,
+            photo: composerPhotoData,
+            caption,
+            tags,
+            likedBy: [],
+            starred: false,
+            comments: []
+          });
+          showToast('已發佈新貼文 📷');
+        }
+        saveState();
+        document.getElementById('composerModal').classList.add('hidden');
+        renderAll();
+
+        // If user just posted a backdated memory for today's month-day 1+ years ago, trigger the popup!
+        const today = getTodayParts();
+        if (!editId && Number(date.split('-')[0]) < today.year && date.slice(5) === today.mmdd) {
+          openOnThisDayPopup(getOnThisDayMemories());
+        }
+      });
+
+      document.getElementById('closeDetailBtn').addEventListener('click', () => document.getElementById('detailModal').classList.add('hidden'));
+      document.getElementById('detailModal').addEventListener('click', (e) => {
+        if (e.target.id === 'detailModal') document.getElementById('detailModal').classList.add('hidden');
+      });
+
+      document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
+        pendingDeletePostId = null;
+        document.getElementById('confirmDeleteModal').classList.add('hidden');
+      });
+
+      document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+        if (pendingDeletePostId) {
+          state.posts = state.posts.filter(p => p.id !== pendingDeletePostId);
+          saveState();
+          pendingDeletePostId = null;
+          document.getElementById('confirmDeleteModal').classList.add('hidden');
+          document.getElementById('detailModal').classList.add('hidden');
+          renderAll();
+          showToast('已刪除貼文');
+        }
+      });
+
+      document.getElementById('profileSettingsForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.profile.husbandName = document.getElementById('inputHusbandName').value.trim() || '老公';
+        state.profile.wifeName = document.getElementById('inputWifeName').value.trim() || '老婆';
+        state.profile.appTitle = document.getElementById('inputAppTitle').value.trim() || '我們的小日子';
+        state.profile.anniversaryDate = document.getElementById('inputAnniversary').value || '2023-05-20';
+        state.profile.bio = document.getElementById('inputBio').value.trim() || '記錄我們平凡又閃亮的小日子 ☀️';
+        saveState();
+        document.getElementById('editProfileModal').classList.add('hidden');
+        renderAll();
+        showToast('主頁設定已更新 💛');
+      });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `couple_ig_backup_${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('備份檔已匯出');
+      });
+
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (imported && Array.isArray(imported.posts) && imported.profile) {
+              state = { ...DEFAULT_STATE, ...imported };
+              saveState();
+              document.getElementById('backupModal').classList.add('hidden');
+              renderAll();
+              showToast('回憶備份已匯入！');
+            } else showToast('檔案格式不正確');
+          } catch (err) { showToast('無法讀取備份檔'); }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      renderAll();
+      checkAndAutoShowOnThisDay();
+    })();
+  </script>
+</body>
+</html>
