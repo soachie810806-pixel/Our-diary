@@ -656,9 +656,62 @@
       let viewerMarker = null;
       let footprintMap = null;
 
+      const IDB_NAME = 'OurDiaryDB_v1';
+      const IDB_STORE = 'appState';
+
+      function openDiaryDB() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) { reject(new Error('no idb')); return; }
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveToIDB(data) {
+        try {
+          const db = await openDiaryDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(data, STORAGE_KEY);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+          db.close();
+          // Free up 5MB localStorage by keeping only lightweight settings there
+          try {
+            const lite = { ...data, posts: [] };
+            localStorage.setItem(STORAGE_KEY + '_cfg', JSON.stringify(lite));
+            localStorage.removeItem(STORAGE_KEY);
+          } catch (e) {}
+        } catch (e) {
+          // Fallback to localStorage only if IndexedDB is unavailable
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (err) {}
+        }
+      }
+
+      async function loadFromIDB() {
+        try {
+          const db = await openDiaryDB();
+          const val = await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+          db.close();
+          if (val && Array.isArray(val.posts) && val.profile) return val;
+        } catch (e) {}
+        return null;
+      }
+
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY + '_cfg');
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && Array.isArray(parsed.posts) && parsed.profile) {
@@ -674,11 +727,7 @@
       }
 
       function saveState(pushCloud = true) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {
-          showToast('儲存空間已滿，建議先匯出備份');
-        }
+        saveToIDB(state);
         if (pushCloud && isCloudConfigured()) {
           pushToCloud();
         }
@@ -1220,7 +1269,7 @@
             if (phs.length === 1) {
               return `
                 <div class="relative bg-[#FAF7F2] select-none cursor-pointer photo-double-tap">
-                  <img src="${phs[0]}" alt="貼文照片" class="w-full max-h-[460px] object-cover block" loading="lazy" />
+                  <img src="${phs[0]}" alt="貼文照片" class="w-full max-h-[460px] object-cover block" />
                   <div class="heart-overlay pointer-events-none hidden absolute top-1/2 left-1/2 text-6xl drop-shadow-lg">❤️</div>
                 </div>
               `;
@@ -1230,7 +1279,7 @@
                 <div class="carousel-track flex overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth">
                   ${phs.map((src, idx) => `
                     <div class="w-full shrink-0 snap-center">
-                      <img src="${src}" alt="貼文照片 ${idx + 1}" class="w-full max-h-[460px] object-cover block" loading="lazy" />
+                      <img src="${src}" alt="貼文照片 ${idx + 1}" class="w-full max-h-[460px] object-cover block" />
                     </div>
                   `).join('')}
                 </div>
@@ -1736,7 +1785,7 @@
         reader.onload = function (ev) {
           const img = new Image();
           img.onload = function () {
-            const maxDim = 600;
+            const maxDim = 540;
             let w = img.width, h = img.height;
             if (w > maxDim || h > maxDim) {
               if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
@@ -1746,7 +1795,7 @@
             canvas.width = w;
             canvas.height = h;
             canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-            callback(canvas.toDataURL('image/jpeg', 0.68));
+            callback(canvas.toDataURL('image/jpeg', 0.65));
           };
           img.src = ev.target.result;
         };
@@ -2178,10 +2227,23 @@
         e.target.value = '';
       });
 
-      handleUrlHashOnLoad();
-      renderAll();
-      if (isCloudConfigured()) pullFromCloud(true);
-      checkAndAutoShowOnThisDay();
+      (async function initApp() {
+        const idbState = await loadFromIDB();
+        if (idbState) {
+          state = {
+            ...DEFAULT_STATE,
+            ...idbState,
+            cloudSync: { ...DEFAULT_STATE.cloudSync, ...(idbState.cloudSync || {}) }
+          };
+        } else if (state.posts.length > 0) {
+          // Migrate legacy localStorage posts into IndexedDB
+          await saveToIDB(state);
+        }
+        handleUrlHashOnLoad();
+        renderAll();
+        if (isCloudConfigured()) pullFromCloud(true);
+        checkAndAutoShowOnThisDay();
+      })();
     })();
   </script>
 </body>
